@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Bunny 🐰</title>
+    <style>
+        /* --- Core Styling --- */
+        :root {
+            --bg-color: #fdf2f8; 
+            --text-main: #4c1d95; 
+            --accent-pink: #f472b6;
+            --accent-glow: rgba(244, 114, 182, 0.4);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow: hidden; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- Background Animation (Floating Hearts) --- */
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .heart-bg {
+            position: absolute;
+            top: 100%;
+            color: var(--accent-pink);
+            font-size: 1.5rem;
+            animation: float linear infinite;
+            pointer-events: none; 
+        }
+
+        /* --- Page Structure & Smooth Transitions --- */
+        .page-container {
+            position: relative;
+            width: 450px;
+            max-width: 90%;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--accent-glow);
+            z-index: 10;
+            
+            /* The Transition Effect */
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s ease;
+        }
+
+        /* Page 1 starts normal, Page 2 starts hidden and pushed to the right */
+        #page1 {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        #page2 {
+            opacity: 0;
+            transform: translateX(100vw); /* Pushed off-screen to the right */
+            pointer-events: none; /* Prevents clicking while hidden */
+        }
+
+        /* Classes applied via JS during transition */
+        .slide-out {
+            opacity: 0 !important;
+            transform: translateX(-100vw) !important; /* Exits to the left */
+            pointer-events: none;
+        }
+
+        .slide-in {
+            opacity: 1 !important;
+            transform: translateX(0) !important; /* Enters center stage */
+            pointer-events: auto !important;
+        }
+
+        /* --- Typography & Buttons --- */
+        h1 {
+            font-size: 2.3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px var(--accent-glow);
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .next-btn {
+            background-color: var(--accent-pink);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(244, 114, 182, 0.4);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .next-btn:hover {
+            background-color: #ec4899;
+            transform: scale(1.05);
+        }
+
+        /* --- Page 2: Flower Garden --- */
+        .flower-garden {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .flower-trigger {
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .flower-trigger:hover {
+            transform: scale(1.2);
+        }
+
+        .bloom {
+            position: absolute;
+            top: -45px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            font-size: 2.8rem;
+            opacity: 0;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s;
+        }
+
+        .flower-trigger.active .bloom {
+            transform: translateX(-50%) scale(1.2);
+            opacity: 1;
+        }
+
+        #final-msg {
+            margin-top: 25px;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent-pink);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.8s ease-in-out;
+        }
+
+        #final-msg.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        
+        <div id="page1" class="page">
+            <h1>Hey Bunny... 🐰</h1>
+            <p>I've been thinking about back when we were just friends. I still feel terrible that I denied a dance with you. It was silly of me, and I'm so sorry I hurt your feelings.</p>
+            <button class="next-btn" onclick="goToPage2()">Next ➔</button>
+        </div>
+
+        <div id="page2" class="page">
+            <h1>For You</h1>
+            <p>I value every single moment and dance with you now. To accept my apology, please make these flowers bloom...</p>
+            
+            <div class="flower-garden">
+                <div class="flower-trigger" onclick="bloomFlower(this)">🌱<span class="bloom">🌸</span></div>
+                <div class="flower-trigger" onclick="bloomFlower(this)">🌱<span class="bloom">🌹</span></div>
+                <div class="flower-trigger" onclick="bloomFlower(this)">🌱<span class="bloom">🌷</span></div>
+            </div>
+
+            <div id="final-msg">Sorry Bunny 💖</div>
+        </div>
+
+    </div>
+
+    <script>
+        // 1. Background Floating Hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerText = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's'; 
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createHeart, 450);
+
+        // 2. Page Transition Logic
+        function goToPage2() {
+            const p1 = document.getElementById('page1');
+            const p2 = document.getElementById('page2');
+            
+            p1.classList.add('slide-out'); // Slid out to the left
+            p2.classList.add('slide-in');  // Slid in from the right
+        }
+
+        // 3. Flower Interaction Logic
+        let flowersBloomed = 0;
+        function bloomFlower(el) {
+            if (!el.classList.contains('active')) {
+                el.classList.add('active');
+                flowersBloomed++;
+
+                if (flowersBloomed === 3) {
+                    setTimeout(() => {
+                        document.getElementById('final-msg').classList.add('visible');
+                    }, 400);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
